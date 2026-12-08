@@ -23,6 +23,33 @@
                 <h1>ArtHub</h1>
                 <p class="menu-desc">Загружай свои картинки, раскрашивай их по номерам, рисуй узоры и прячь секретный текст внутри готовых изображений.</p>
                 <button class="btn btn-primary start-btn" onclick="openTab('paint')">ПРИСТУПИТЬ</button>
+
+                <div class="home-extra-menu">
+                    <button class="btn home-sub-btn" onclick="toggleHomePanel('guide')">Инструкция</button>
+                    <button class="btn home-sub-btn" onclick="toggleHomePanel('support')">Связь с администрацией</button>
+                </div>
+
+                <div id="panel-guide" class="home-panel hidden">
+                    <h3>ИНСТРУКЦИЯ ПО ИСПОЛЬЗОВАНИЮ САЙТА</h3>
+                    <ol class="guide-list">
+                        <li>Нажмите кнопку <strong>«ПРИСТУПИТЬ»</strong> для перехода в рабочее окно.</li>
+                        <li>Во вкладке <strong>«1. Раскраска»</strong> загрузите своё фото, выберите размер сетки и закрашивайте клетки кистью или бомбой.</li>
+                        <li>Нажмите <strong>«Скачать PNG»</strong>, чтобы сохранить картинку и при желании спрятать внутри неё секретный текст.</li>
+                        <li>Во вкладке <strong>«2. Узоры»</strong> рисуйте симметричные узоры по лучам.</li>
+                        <li>Во вкладке <strong>«3. Секретный код»</strong> перетащите скачанное фото в рамку, чтобы прочитать скрытый текст.</li>
+                    </ol>
+                </div>
+
+                <div id="panel-support" class="home-panel hidden">
+                    <h3>СВЯЗЬ С АДМИНИСТРАЦИЕЙ</h3>
+                    <div id="chatLog" class="chat-log">
+                        <div class="chat-msg admin-msg">Администрация: НЕ ПИШИТЕ СЮДА</div>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" id="supportInput" class="modal-input chat-field" placeholder="Напишите ваше сообщение...">
+                        <button class="btn btn-primary" onclick="sendSupportMessage()">Отправить</button>
+                    </div>
+                </div>
             </div>
         </section>
 
