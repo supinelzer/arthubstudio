@@ -1,179 +1,146 @@
-﻿<HTML>
-<HEAD>
-  <META http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <TITLE>ЖЕНЕК ОЧЕНЬ КРУТОЙ</TITLE>
-</HEAD>
-<BODY>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<H2 align="center">1. Сравнение бесплатных хостингов сайтов</H2>
+    <div class="sheet-container">
+        <div class="folded-corner"></div>
 
-<TABLE border="1" cellspacing="0" cellpadding="8" align="center" width="750">
-  <TR bgcolor="#e0e8f5">
-    <TH rowspan="2">Критерий сравнения</TH>
-    <TH colspan="3">Бесплатные хостинги</TH>
-  </TR>
-  <TR bgcolor="#e0e8f5">
-    <TH><A href="http://ucoz.ru" target="_blank">uCoz</A></TH>
-    <TH><A href="http://webservis.ru" target="_blank">Webservis.ru</A></TH>
-    <TH><A href="https://beget.com" target="_blank">Beget</A></TH>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Место, выделяемое под сайт</B></TD>
-    <TD>400 МБ</TD>
-    <TD>100 МБ</TD>
-    <TD>1 ГБ</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Ограничение трафика</B></TD>
-    <TD>Безлимитный</TD>
-    <TD>Безлимитный</TD>
-    <TD>Безлимитный</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Операционная система</B></TD>
-    <TD>Linux</TD>
-    <TD>Linux</TD>
-    <TD>Linux</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Наличие систем управления содержанием (CMS)</B></TD>
-    <TD>Своя встроенная</TD>
-    <TD>Нет</TD>
-    <TD>Есть</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Возможность использования PHP</B></TD>
-    <TD>Почти нет</TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Возможность использования СУБД MySQL</B></TD>
-    <TD>Нет</TD>
-    <TD>Нет</TD>
-    <TD>Есть</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Доступ по FTP</B></TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Количество почтовых ящиков</B></TD>
-    <TD>Нет</TD>
-    <TD>Нет</TD>
-    <TD>Нет</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Наличие рекламы</B></TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-    <TD>Нет</TD>
-  </TR>
-</TABLE>
+        <header class="header">
+            <div class="logo-box">
+                <img id="siteLogo" src="logo.png" alt="ArtHub" onerror="this.style.display='none'; document.getElementById('logoPlaceholder').style.display='block';">
+                <div id="logoPlaceholder" class="logo-placeholder">[ ARTHUB ]</div>
+            </div>
+        </header>
 
-<BR>
+        <section id="tab-home" class="tab-content active">
+            <div class="vertical-menu">
+                <h1>ArtHub</h1>
+                <p class="menu-desc">Загружай свои картинки, раскрашивай их по номерам, рисуй узоры и прячь секретный текст внутри готовых изображений.</p>
+                <button class="btn btn-primary start-btn" onclick="openTab('paint')">ПРИСТУПИТЬ</button>
+            </div>
+        </section>
 
-<TABLE border="0" cellpadding="10" align="center" width="750">
-  <TR>
-    <TD><H3>Выводы по бесплатным хостингам:</H3></TD>
-  </TR>
-  <TR>
-    <TD valign="top">
-      Бесплатные хостинги подходят только для учебы, тестов или чтобы просто попробовать сделать свой первый сайт. 
-      У них всегда есть какие-то ограничения: на uCoz и Webservis на сайт вешают чужую рекламу и не дают бесплатно 
-      пользоваться базами данных MySQL, а на Beget хоть и нет рекламы, но мало места, нельзя создать почтовые ящики 
-      и действует сильное ограничение по нагрузке. Плюс на бесплатных тарифах почти нет техподдержки, и за сохранность 
-      сайта никто не отвечает.
-    </TD>
-  </TR>
-</TABLE>
+        <div id="workspaceWrapper" class="hidden">
+            <nav class="menu">
+                <button class="menu-btn exit-btn" onclick="openTab('home')">← В главное меню</button>
+                <button id="btn-paint" class="menu-btn active" onclick="openTab('paint')">1. Раскраска</button>
+                <button id="btn-kaleido" class="menu-btn" onclick="openTab('kaleido')">2. Узоры</button>
+                <button id="btn-secret" class="menu-btn" onclick="openTab('secret')">3. Секретный код</button>
+            </nav>
 
-<H2 align="center">2. Сравнение минимальных тарифов платных хостингов</H2>
+            <div class="line-sep"></div>
 
-<TABLE border="1" cellspacing="0" cellpadding="8" align="center" width="750">
-  <TR bgcolor="#e0e8f5">
-    <TH rowspan="2">Критерий сравнения</TH>
-    <TH colspan="3">Платные хостинги</TH>
-  </TR>
-  <TR bgcolor="#e0e8f5">
-    <TH><A href="http://sprinthost.ru" target="_blank">Sprinthost</A></TH>
-    <TH><A href="http://mchost.ru" target="_blank">McHost</A></TH>
-    <TH><A href="http://masterhost.ru" target="_blank">Masterhost</A></TH>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Место, выделяемое под сайт</B></TD>
-    <TD>2 ГБ</TD>
-    <TD>3 ГБ</TD>
-    <TD>5 ГБ</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Ограничение трафика</B></TD>
-    <TD>Безлимитный</TD>
-    <TD>Безлимитный</TD>
-    <TD>Безлимитный</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Операционная система</B></TD>
-    <TD>Linux</TD>
-    <TD>Linux</TD>
-    <TD>Linux</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Наличие систем управления содержанием (CMS)</B></TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Возможность использования PHP</B></TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Возможность использования СУБД MySQL</B></TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Доступ по FTP</B></TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Количество почтовых ящиков</B></TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-    <TD>Есть</TD>
-  </TR>
-  <TR align="center">
-    <TD align="left"><B>Наличие рекламы</B></TD>
-    <TD>Нет</TD>
-    <TD>Нет</TD>
-    <TD>Нет</TD>
-  </TR>
-</TABLE>
+            <section id="tab-paint" class="tab-content">
+                <h2>ПИКСЕЛЬ-РАСКРАСКА ПО НОМЕРАМ</h2>
 
-<BR>
+                <div class="row">
+                    <label class="btn btn-primary">Своё фото
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                    </label>
+                    <label>Сетка:
+                        <select id="gridSize" onchange="buildPixelArt()">
+                            <option value="32">32 x 32</option>
+                            <option value="64" selected>64 x 64</option>
+                            <option value="128">128 x 128</option>
+                            <option value="256">256 x 256</option>
+                            <option value="512">512 x 512</option>
+                        </select>
+                    </label>
+                    <button class="btn" onclick="fillAllCells()">Показать итог</button>
+                    <button class="btn btn-download" onclick="openDownloadModal()">Скачать PNG</button>
+                </div>
 
-<TABLE border="0" cellpadding="10" align="center" width="750">
-  <TR>
-    <TD><H3>3. Итоговые выводы:</H3></TD>
-  </TR>
-  <TR>
-    <TD valign="top">
-      Главное отличие платного хостинга от бесплатного — на нем нет никакой чужой рекламы, больше места и сразу 
-      работают все нужные инструменты для создания сайтов (PHP, базы данных MySQL, нормальный FTP, почта и 
-      автоустановка разных CMS). Еще на платных тарифах дают быстрые диски, каждый день делают резервные копии 
-      сайта (чтобы данные не пропали) и есть круглосуточная техподдержка. В итоге: для школьного задания или 
-      тренировки хватит и бесплатного хостинга, но для любого нормального рабочего сайта нужен платный.
-    </TD>
-  </TR>
-</TABLE>
+                <div class="tools-bar">
+                    <div>
+                        <span>Инструмент:</span>
+                        <button id="toolBrush" class="btn btn-small active-tool" onclick="setTool('brush')">Кисть</button>
+                        <button id="toolBomb" class="btn btn-small" onclick="setTool('bomb')">Бомба (область)</button>
+                    </div>
+                    <div>
+                        <span>Зум:</span>
+                        <button class="btn btn-small" onclick="changeZoom(-2)">-</button>
+                        <strong id="zoomText">6 px</strong>
+                        <button class="btn btn-small" onclick="changeZoom(2)">+</button>
+                    </div>
+                    <span>Готово: <strong id="progressText">0%</strong></span>
+                </div>
 
-</BODY>
-</HTML>
+                <div class="canvas-box">
+                    <div id="emptyCanvasHint" class="empty-hint">Нажмите «Своё фото», чтобы начать раскраску</div>
+                    <canvas id="artCanvas" class="hidden"></canvas>
+                </div>
+                <div id="paletteBox" class="palette-box"></div>
+            </section>
+
+            <section id="tab-kaleido" class="tab-content">
+                <h2>СИММЕТРИЧНЫЕ УЗОРЫ И ЗЕРКАЛО</h2>
+                <div class="row">
+                    <div class="color-picker-btns">
+                        <button class="pick-btn active" style="background:#cc0000" onclick="pickKaleidoColor('#cc0000', this)"></button>
+                        <button class="pick-btn" style="background:#ff6600" onclick="pickKaleidoColor('#ff6600', this)"></button>
+                        <button class="pick-btn" style="background:#ffcc00" onclick="pickKaleidoColor('#ffcc00', this)"></button>
+                        <button class="pick-btn" style="background:#009933" onclick="pickKaleidoColor('#009933', this)"></button>
+                        <button class="pick-btn" style="background:#00cc99" onclick="pickKaleidoColor('#00cc99', this)"></button>
+                        <button class="pick-btn" style="background:#0066cc" onclick="pickKaleidoColor('#0066cc', this)"></button>
+                        <button class="pick-btn" style="background:#3333cc" onclick="pickKaleidoColor('#3333cc', this)"></button>
+                        <button class="pick-btn" style="background:#9900cc" onclick="pickKaleidoColor('#9900cc', this)"></button>
+                        <button class="pick-btn" style="background:#ff3399" onclick="pickKaleidoColor('#ff3399', this)"></button>
+                        <button class="pick-btn" style="background:#663300" onclick="pickKaleidoColor('#663300', this)"></button>
+                        <button class="pick-btn" style="background:#777777" onclick="pickKaleidoColor('#777777', this)"></button>
+                        <button class="pick-btn" style="background:#111111" onclick="pickKaleidoColor('#111111', this)"></button>
+                    </div>
+
+                    <label>Лучей:
+                        <select id="raysCount" onchange="clearKaleido()">
+                            <option value="2">2 луча (Зеркало)</option>
+                            <option value="4">4 луча (Крест)</option>
+                            <option value="6">6 лучей (Снежинка)</option>
+                            <option value="12" selected>12 лучей (Калейдоскоп)</option>
+                        </select>
+                    </label>
+                    <button class="btn" onclick="clearKaleido()">Очистить</button>
+                </div>
+                <div class="canvas-box">
+                    <canvas id="kaleidoCanvas" width="400" height="400"></canvas>
+                </div>
+            </section>
+
+            <section id="tab-secret" class="tab-content">
+                <h2>ПРОВЕРКА СКРЫТОГО КОДА В ФОТО</h2>
+                <p class="secret-desc">Перетащите скачанную картинку в рамку ниже, чтобы увидеть зашифрованный внутри текст.</p>
+
+                <div id="dropZone" class="drop-zone">
+                    <p><strong>ПЕРЕТАЩИТЕ ФОТО СЮДА</strong></p>
+                    <small>или нажмите, чтобы выбрать файл</small>
+                    <input type="file" id="decodeFileInput" accept="image/*" hidden>
+                </div>
+
+                <div id="decodedBox" class="decoded-box hidden">
+                    <div class="decoded-label">ЗАШИФРОВАННЫЙ ТЕКСТ:</div>
+                    <div id="decodedText" class="decoded-result"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="downloadModal" class="modal-backdrop hidden">
+        <div class="modal-window">
+            <h3>СКАЧИВАНИЕ КАРТИНКИ</h3>
+            <p>Введите секретный код или текст, который спрячется внутри пикселей файла:</p>
+            <input type="text" id="secretCodeInput" class="modal-input" placeholder="Введите текст..." maxlength="150">
+            <div class="modal-actions">
+                <button class="btn" onclick="closeDownloadModal()">Отмена</button>
+                <button class="btn btn-primary" onclick="confirmDownloadWithSecret()">Скачать</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
