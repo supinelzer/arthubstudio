@@ -1,3 +1,37 @@
+function toggleHomePanel(name) {
+    const guide = document.getElementById('panel-guide');
+    const support = document.getElementById('panel-support');
+
+    if (name === 'guide') {
+        support.classList.add('hidden');
+        guide.classList.toggle('hidden');
+    } else {
+        guide.classList.add('hidden');
+        support.classList.toggle('hidden');
+    }
+}
+
+function sendSupportMessage() {
+    const input = document.getElementById('supportInput');
+    const text = input.value.trim();
+    if (text === '') return;
+
+    const log = document.getElementById('chatLog');
+
+    const userDiv = document.createElement('div');
+    userDiv.className = 'chat-msg user-msg';
+    userDiv.textContent = 'Вы: ' + text;
+    log.appendChild(userDiv);
+
+    const adminDiv = document.createElement('div');
+    adminDiv.className = 'chat-msg admin-msg';
+    adminDiv.textContent = 'Администрация: НЕ ПИШИТЕ СЮДА';
+    log.appendChild(adminDiv);
+
+    input.value = '';
+    log.scrollTop = log.scrollHeight;
+}
+
 function openTab(tabName) {
     const home = document.getElementById('tab-home');
     const wrapper = document.getElementById('workspaceWrapper');
@@ -426,7 +460,6 @@ function readSecretFromFile(file) {
     };
     reader.readAsDataURL(file);
 }
-
 const kCanvas = document.getElementById('kaleidoCanvas');
 const kCtx = kCanvas.getContext('2d');
 let drawK = false;
