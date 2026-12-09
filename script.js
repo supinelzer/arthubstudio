@@ -1,14 +1,35 @@
-function toggleHomePanel(name) {
+function toggleSettings() {
+    document.getElementById('settingsModal').classList.toggle('hidden');
+}
+
+function openSettingTab(name) {
     const guide = document.getElementById('panel-guide');
     const support = document.getElementById('panel-support');
-
     if (name === 'guide') {
         support.classList.add('hidden');
-        guide.classList.toggle('hidden');
+        guide.classList.remove('hidden');
     } else {
         guide.classList.add('hidden');
-        support.classList.toggle('hidden');
+        support.classList.remove('hidden');
     }
+}
+
+let isFirstMsg = true;
+const botReplies = [
+    'Ой, у меня тут чай остывает, некогда.',
+    'Перезагрузи роутер, говорят помогает.',
+    'Я сейчас занят, спасаю мир от скуки.',
+    'Интересный вопрос, но отвечать я конечно не буду.',
+    'Попробуй нажать куда-нибудь ещё, вдруг сработает.'
+];
+
+function addChatMsg(text, type) {
+    const log = document.getElementById('chatLog');
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + type;
+    div.textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
 }
 
 function sendSupportMessage() {
@@ -16,12 +37,22 @@ function sendSupportMessage() {
     const text = input.value.trim();
     if (text === '') return;
 
-    const log = document.getElementById('chatLog');
-    log.innerHTML += '<div class="chat-msg user-msg">Вы: ' + text + '</div>';
-    log.innerHTML += '<div class="chat-msg admin-msg">Администрация: НЕ ПИШИТЕ СЮДА</div>';
-
+    addChatMsg('Вы: ' + text, 'user-msg');
     input.value = '';
-    log.scrollTop = log.scrollHeight;
+
+    if (isFirstMsg) {
+        isFirstMsg = false;
+        addChatMsg('Админ: Привет! Я могу отвечать с задержкой', 'admin-msg');
+        setTimeout(function() {
+            addChatMsg('Админ: Ну ты даёшь, открой инструкцию и почитай!', 'admin-msg');
+        }, 30000);
+    } else {
+        const delay = (Math.floor(Math.random() * 6) + 5) * 1000;
+        const rnd = Math.floor(Math.random() * botReplies.length);
+        setTimeout(function() {
+            addChatMsg('Админ: ' + botReplies[rnd], 'admin-msg');
+        }, delay);
+    }
 }
 
 function openTab(tabName) {
@@ -30,12 +61,8 @@ function openTab(tabName) {
     const tabs = document.querySelectorAll('#workspaceWrapper .tab-content');
     const btns = document.querySelectorAll('.menu-btn');
 
-    for (let i = 0; i < tabs.length; i++) {
-        tabs[i].classList.remove('active');
-    }
-    for (let i = 0; i < btns.length; i++) {
-        btns[i].classList.remove('active');
-    }
+    for (let i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+    for (let i = 0; i < btns.length; i++) btns[i].classList.remove('active');
 
     if (tabName === 'home') {
         home.classList.add('active');
@@ -99,9 +126,9 @@ function buildPixelArt() {
         const rNum = [];
         const rPaint = [];
         for (let x = 0; x < cols; x++) {
-            const r = Math.round(data[idx] / 64) * 64;
-            const g = Math.round(data[idx + 1] / 64) * 64;
-            const b = Math.round(data[idx + 2] / 64) * 64;
+            const r = Math.min(255, Math.round(data[idx] / 64) * 64);
+            const g = Math.min(255, Math.round(data[idx + 1] / 64) * 64);
+            const b = Math.min(255, Math.round(data[idx + 2] / 64) * 64);
             idx = idx + 4;
 
             const rgb = 'rgb(' + r + ',' + g + ',' + b + ')';
@@ -117,7 +144,7 @@ function buildPixelArt() {
         paintedMatrix.push(rPaint);
     }
 
-    cellSize = Math.max(1, Math.floor(400 / cols));
+    cellSize = Math.max(1, Math.floor(420 / cols));
     selectedNumber = 1;
     document.getElementById('zoomText').textContent = cellSize + ' px';
     renderPalette();
@@ -143,7 +170,7 @@ function drawCanvas() {
 
             if (!paintedMatrix[y][x] && cellSize >= 10) {
                 ctx.fillStyle = '#333333';
-                ctx.font = Math.floor(cellSize * 0.5) + 'px Courier New';
+                ctx.font = Math.floor(cellSize * 0.55) + 'px Courier New';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(num, x * cellSize + cellSize / 2, y * cellSize + cellSize / 2);
@@ -153,6 +180,7 @@ function drawCanvas() {
 
     if (cellSize >= 6) {
         ctx.strokeStyle = '#cccccc';
+        ctx.lineWidth = 0.5;
         ctx.beginPath();
         for (let x = 0; x <= cols; x++) {
             ctx.moveTo(x * cellSize, 0);
@@ -168,7 +196,7 @@ function drawCanvas() {
 
 function changeZoom(delta) {
     if (!sourceImage) return;
-    cellSize = Math.min(24, Math.max(2, cellSize + delta));
+    cellSize = Math.min(24, Math.max(1, cellSize + delta));
     document.getElementById('zoomText').textContent = cellSize + ' px';
     drawCanvas();
 }
@@ -204,9 +232,9 @@ function paintAction(e) {
     if (x < 0 || x >= cols || y < 0 || y >= rows) return;
 
     if (currentTool === 'bomb') {
-        for (let dy = -4; dy <= 4; dy++) {
-            for (let dx = -4; dx <= 4; dx++) {
-                if (x + dx >= 0 && x + dx < cols && y + dy >= 0 && y + dy < rows) {
+        for (let dy = -5; dy <= 5; dy++) {
+            for (let dx = -5; dx <= 5; dx++) {
+                if (dx * dx + dy * dy <= 25 && x + dx >= 0 && x + dx < cols && y + dy >= 0 && y + dy < rows) {
                     paintedMatrix[y + dy][x + dx] = true;
                 }
             }
@@ -234,6 +262,7 @@ window.onmouseup = function() {
 };
 
 function updateProgress() {
+    if (!sourceImage) return;
     let count = 0;
     for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
@@ -254,10 +283,7 @@ function fillAllCells() {
     drawCanvas();
 }
 function openDownloadModal() {
-    if (!sourceImage) {
-        alert('Сначала загрузите фото!');
-        return;
-    }
+    if (!sourceImage) return;
     document.getElementById('secretCodeInput').value = '';
     document.getElementById('downloadModal').classList.remove('hidden');
 }
@@ -266,69 +292,79 @@ function closeDownloadModal() {
     document.getElementById('downloadModal').classList.add('hidden');
 }
 
-function encodeText(text) {
-    let result = '';
-    for (let i = 0; i < text.length; i++) {
-        const code = text.charCodeAt(i) + 1;
-        result = result + String.fromCharCode(code);
-    }
-    return result;
-}
-
-function decodeText(text) {
-    let result = '';
-    for (let i = 0; i < text.length; i++) {
-        const code = text.charCodeAt(i) - 1;
-        result = result + String.fromCharCode(code);
-    }
-    return result;
-}
-
 function confirmDownloadWithSecret() {
-    const secret = document.getElementById('secretCodeInput').value.trim();
+    const secretText = document.getElementById('secretCodeInput').value.trim();
     closeDownloadModal();
 
+    const scale = Math.max(1, Math.ceil(256 / Math.min(cols, rows)));
     const expCanvas = document.createElement('canvas');
-    expCanvas.width = cols * 4;
-    expCanvas.height = rows * 4;
+    expCanvas.width = cols * scale;
+    expCanvas.height = rows * scale;
     const eCtx = expCanvas.getContext('2d');
 
     for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
             const num = numberMatrix[y][x];
             eCtx.fillStyle = paintedMatrix[y][x] ? palette[num - 1] : '#ffffff';
-            eCtx.fillRect(x * 4, y * 4, 4, 4);
+            eCtx.fillRect(x * scale, y * scale, scale, scale);
         }
     }
 
-    let fileName = 'arthub.png';
-    if (secret.length > 0) {
-        fileName = 'arthub_' + encodeText(secret) + '.png';
-    }
-
-    const link = document.createElement('a');
-    link.download = fileName;
-    link.href = expCanvas.toDataURL('image/png');
-    link.click();
+    expCanvas.toBlob(function(blob) {
+        const finalBlob = new Blob([blob, '###SECRET:' + secretText + '###'], { type: 'image/png' });
+        const link = document.createElement('a');
+        link.download = 'arthub-art.png';
+        link.href = URL.createObjectURL(finalBlob);
+        link.click();
+    }, 'image/png');
 }
 
-function readSecretFromFile(input) {
-    const file = input.files[0];
-    if (!file) return;
+const dropZone = document.getElementById('dropZone');
+const decodeFileInput = document.getElementById('decodeFileInput');
 
-    const name = file.name;
-    const box = document.getElementById('decodedBox');
-    const res = document.getElementById('decodedText');
-    box.classList.remove('hidden');
+dropZone.onclick = function() {
+    decodeFileInput.click();
+};
 
-    if (name.startsWith('arthub_') && name.endsWith('.png')) {
-        const hiddenPart = name.slice(7, -4);
-        res.style.color = '#007a33';
-        res.textContent = decodeText(hiddenPart);
-    } else {
-        res.style.color = '#cc0000';
-        res.textContent = 'Секретный код в имени файла не найден.';
-    }
+decodeFileInput.onchange = function(e) {
+    if (e.target.files[0]) readSecretFromFile(e.target.files[0]);
+};
+
+dropZone.ondragover = function(e) {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+};
+
+dropZone.ondragleave = function() {
+    dropZone.classList.remove('dragover');
+};
+
+dropZone.ondrop = function(e) {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) readSecretFromFile(e.dataTransfer.files[0]);
+};
+
+function readSecretFromFile(file) {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        const content = ev.target.result;
+        const box = document.getElementById('decodedBox');
+        const res = document.getElementById('decodedText');
+        box.classList.remove('hidden');
+
+        const start = content.indexOf('###SECRET:');
+        const end = content.lastIndexOf('###');
+
+        if (start !== -1 && end > start + 10) {
+            res.style.color = '#007a33';
+            res.textContent = content.slice(start + 10, end);
+        } else {
+            res.style.color = '#cc0000';
+            res.textContent = 'Секретный код не найден.';
+        }
+    };
+    reader.readAsText(file);
 }
 
 const kCanvas = document.getElementById('kaleidoCanvas');
@@ -336,11 +372,19 @@ const kCtx = kCanvas.getContext('2d');
 let drawK = false;
 let lastX = 0;
 let lastY = 0;
+let kaleidoColor = '#cc0000';
+
+function pickKaleidoColor(color, btn) {
+    kaleidoColor = color;
+    const btns = document.querySelectorAll('.pick-btn');
+    for (let i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+    btn.classList.add('active');
+}
 
 function clearKaleido() {
     kCtx.clearRect(0, 0, 400, 400);
     const rays = Number(document.getElementById('raysCount').value);
-    kCtx.strokeStyle = '#dddddd';
+    kCtx.strokeStyle = '#e0e0e0';
     kCtx.lineWidth = 1;
     for (let i = 0; i < rays; i++) {
         const a = (Math.PI * 2 / rays) * i;
@@ -368,9 +412,9 @@ kCanvas.onmousemove = function(e) {
     const x = e.clientX - rect.left - 200;
     const y = e.clientY - rect.top - 200;
     const rays = Number(document.getElementById('raysCount').value);
-
-    kCtx.strokeStyle = document.getElementById('kaleidoColorPicker').value;
+    kCtx.strokeStyle = kaleidoColor;
     kCtx.lineWidth = 3;
+    kCtx.lineCap = 'round';
 
     for (let i = 0; i < rays; i++) {
         const a = (Math.PI * 2 / rays) * i;
