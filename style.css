@@ -533,3 +533,14 @@ canvas {
     font-weight: bold;
     color: #333;
 }
+.fx {
+    width: 100%;
+    max-width: 500px;
+    margin-top: 14px;
+    padding: 12px;
+    background: #f4f1ea;
+    border: 2px solid #111;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    text-align: left;
+}
