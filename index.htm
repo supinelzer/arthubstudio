@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ArtHub</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -9,49 +10,59 @@
 
     <div class="sheet-container">
         <div class="folded-corner"></div>
+        <button class="settings-gear" onclick="toggleSettings()" title="Настройки">⚙</button>
 
         <header class="header">
-            <img src="logo.png" alt="ArtHub" class="logo" onerror="this.style.display='none'">
-            <h1>ArtHub</h1>
+            <div class="logo-box">
+                <img id="siteLogo" src="logo.png" alt="ArtHub" onerror="this.style.display='none'; document.getElementById('logoPlaceholder').style.display='block';">
+                <div id="logoPlaceholder" class="logo-placeholder">[ ARTHUB ]</div>
+            </div>
         </header>
 
-        <section id="tab-home" class="tab-content active">
-            <div class="vertical-menu">
-                <p class="menu-desc">Загружай свои картинки, раскрашивай их по номерам, рисуй узоры и прячь секретный текст в названии файла.</p>
-                <button class="btn btn-primary start-btn" onclick="openTab('paint')">ПРИСТУПИТЬ</button>
-
+        <div id="settingsModal" class="modal-backdrop hidden">
+            <div class="modal-window">
+                <div class="modal-top">
+                    <h3>НАСТРОЙКИ</h3>
+                    <button class="btn btn-small" onclick="toggleSettings()">X</button>
+                </div>
                 <div class="home-extra-menu">
-                    <button class="btn home-sub-btn" onclick="toggleHomePanel('guide')">Инструкция</button>
-                    <button class="btn home-sub-btn" onclick="toggleHomePanel('support')">Связь с администрацией</button>
+                    <button class="btn home-sub-btn" onclick="openSettingTab('guide')">Как играть</button>
+                    <button class="btn home-sub-btn" onclick="openSettingTab('support')">Связь с крутейшим админом</button>
                 </div>
 
-                <div id="panel-guide" class="home-panel hidden">
-                    <h3>ИНСТРУКЦИЯ</h3>
+                <div id="panel-guide" class="home-panel">
+                    <h3>КАК ИГРАТЬ</h3>
                     <ol class="guide-list">
                         <li>Нажмите <strong>«ПРИСТУПИТЬ»</strong>.</li>
-                        <li>Загрузите своё фото и раскрасьте его по номерам.</li>
-                        <li>Нажмите <strong>«Скачать PNG»</strong> и введите секретный текст (он зашифруется в имени файла).</li>
+                        <li>Загрузите своё фото, выберите сетку (до 256×256) и раскрасьте клетки кистью или бомбой.</li>
+                        <li>Нажмите <strong>«Скачать PNG»</strong> — секретный текст спрячется прямо в коде файла.</li>
                         <li>Во вкладке <strong>«2. Узоры»</strong> рисуйте симметричные линии.</li>
                         <li>Во вкладке <strong>«3. Секретный код»</strong> загрузите скачанный файл, чтобы прочитать скрытый текст.</li>
                     </ol>
                 </div>
 
                 <div id="panel-support" class="home-panel hidden">
-                    <h3>СВЯЗЬ С АДМИНИСТРАЦИЕЙ</h3>
-                    <div id="chatLog" class="chat-log">
-                        <div class="chat-msg admin-msg">Администрация: НЕ ПИШИТЕ СЮДА</div>
-                    </div>
+                    <h3>СВЯЗЬ С КРУТЕЙШИМ АДМИНОМ</h3>
+                    <div id="chatLog" class="chat-log"></div>
                     <div class="chat-input-row">
-                        <input type="text" id="supportInput" class="modal-input chat-field" placeholder="Ваше сообщение...">
+                        <input type="text" id="supportInput" class="modal-input chat-field" placeholder="Напишите сообщение...">
                         <button class="btn btn-primary" onclick="sendSupportMessage()">Отправить</button>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <section id="tab-home" class="tab-content active">
+            <div class="vertical-menu">
+                <h1>ArtHub</h1>
+                <p class="menu-desc">Загружай свои картинки, раскрашивай их по номерам, рисуй узоры и прячь секретный текст внутри файла.</p>
+                <button class="btn btn-primary start-btn" onclick="openTab('paint')">ПРИСТУПИТЬ</button>
             </div>
         </section>
 
         <div id="workspaceWrapper" class="hidden">
             <nav class="menu">
-                <button class="menu-btn exit-btn" onclick="openTab('home')">← В меню</button>
+                <button class="menu-btn exit-btn" onclick="openTab('home')">← В главное меню</button>
                 <button id="btn-paint" class="menu-btn active" onclick="openTab('paint')">1. Раскраска</button>
                 <button id="btn-kaleido" class="menu-btn" onclick="openTab('kaleido')">2. Узоры</button>
                 <button id="btn-secret" class="menu-btn" onclick="openTab('secret')">3. Секретный код</button>
@@ -71,6 +82,7 @@
                             <option value="32">32 x 32</option>
                             <option value="64" selected>64 x 64</option>
                             <option value="128">128 x 128</option>
+                            <option value="256">256 x 256</option>
                         </select>
                     </label>
                     <button class="btn" onclick="fillAllCells()">Показать итог</button>
@@ -81,7 +93,7 @@
                     <div>
                         <span>Инструмент:</span>
                         <button id="toolBrush" class="btn btn-small active-tool" onclick="setTool('brush')">Кисть</button>
-                        <button id="toolBomb" class="btn btn-small" onclick="setTool('bomb')">Бомба</button>
+                        <button id="toolBomb" class="btn btn-small" onclick="setTool('bomb')">Бомба (область)</button>
                     </div>
                     <div>
                         <span>Зум:</span>
@@ -93,25 +105,36 @@
                 </div>
 
                 <div class="canvas-box">
-                    <div id="emptyCanvasHint" class="empty-hint">Нажмите «Своё фото», чтобы начать</div>
+                    <div id="emptyCanvasHint" class="empty-hint">Нажмите «Своё фото», чтобы начать раскраску</div>
                     <canvas id="artCanvas" class="hidden"></canvas>
                 </div>
                 <div id="paletteBox" class="palette-box"></div>
             </section>
 
             <section id="tab-kaleido" class="tab-content">
-                <h2>СИММЕТРИЧНЫЕ УЗОРЫ</h2>
+                <h2>СИММЕТРИЧНЫЕ УЗОРЫ И ЗЕРКАЛО</h2>
                 <div class="row">
-                    <div>
-                        Цвет:
-                        <input type="color" id="kaleidoColorPicker" value="#cc0000">
+                    <div class="color-picker-btns">
+                        <button class="pick-btn active" style="background:#cc0000" onclick="pickKaleidoColor('#cc0000', this)"></button>
+                        <button class="pick-btn" style="background:#ff6600" onclick="pickKaleidoColor('#ff6600', this)"></button>
+                        <button class="pick-btn" style="background:#ffcc00" onclick="pickKaleidoColor('#ffcc00', this)"></button>
+                        <button class="pick-btn" style="background:#009933" onclick="pickKaleidoColor('#009933', this)"></button>
+                        <button class="pick-btn" style="background:#00cc99" onclick="pickKaleidoColor('#00cc99', this)"></button>
+                        <button class="pick-btn" style="background:#0066cc" onclick="pickKaleidoColor('#0066cc', this)"></button>
+                        <button class="pick-btn" style="background:#3333cc" onclick="pickKaleidoColor('#3333cc', this)"></button>
+                        <button class="pick-btn" style="background:#9900cc" onclick="pickKaleidoColor('#9900cc', this)"></button>
+                        <button class="pick-btn" style="background:#ff3399" onclick="pickKaleidoColor('#ff3399', this)"></button>
+                        <button class="pick-btn" style="background:#663300" onclick="pickKaleidoColor('#663300', this)"></button>
+                        <button class="pick-btn" style="background:#777777" onclick="pickKaleidoColor('#777777', this)"></button>
+                        <button class="pick-btn" style="background:#111111" onclick="pickKaleidoColor('#111111', this)"></button>
                     </div>
+
                     <label>Лучей:
                         <select id="raysCount" onchange="clearKaleido()">
-                            <option value="2">2 луча</option>
-                            <option value="4">4 луча</option>
-                            <option value="6">6 лучей</option>
-                            <option value="12" selected>12 лучей</option>
+                            <option value="2">2 луча (Зеркало)</option>
+                            <option value="4">4 луча (Крест)</option>
+                            <option value="6">6 лучей (Снежинка)</option>
+                            <option value="12" selected>12 лучей (Калейдоскоп)</option>
                         </select>
                     </label>
                     <button class="btn" onclick="clearKaleido()">Очистить</button>
@@ -122,16 +145,17 @@
             </section>
 
             <section id="tab-secret" class="tab-content">
-                <h2>ПРОВЕРКА СЕКРЕТНОГО КОДА</h2>
-                <p class="secret-desc">Выберите скачанный файл, чтобы расшифровать секретное слово из его названия.</p>
+                <h2>ПРОВЕРКА СКРЫТОГО КОДА В ФОТО</h2>
+                <p class="secret-desc">Перетащите скачанную картинку в рамку ниже или нажмите на неё, чтобы прочитать скрытый внутри код.</p>
 
-                <div class="drop-zone" onclick="document.getElementById('decodeFileInput').click()">
-                    <p><strong>НАЖМИТЕ, ЧТОБЫ ВЫБРАТЬ ФАЙЛ</strong></p>
-                    <input type="file" id="decodeFileInput" accept="image/*" hidden onchange="readSecretFromFile(this)">
+                <div id="dropZone" class="drop-zone">
+                    <p><strong>ПЕРЕТАЩИТЕ ФОТО СЮДА</strong></p>
+                    <small>или нажмите, чтобы выбрать файл</small>
+                    <input type="file" id="decodeFileInput" accept="image/*" hidden>
                 </div>
 
                 <div id="decodedBox" class="decoded-box hidden">
-                    <div class="decoded-label">РАСШИФРОВАННЫЙ ТЕКСТ:</div>
+                    <div class="decoded-label">ЗАШИФРОВАННЫЙ ТЕКСТ:</div>
                     <div id="decodedText" class="decoded-result"></div>
                 </div>
             </section>
@@ -141,8 +165,8 @@
     <div id="downloadModal" class="modal-backdrop hidden">
         <div class="modal-window">
             <h3>СКАЧИВАНИЕ КАРТИНКИ</h3>
-            <p>Введите секретный текст (он спрячется в названии файла):</p>
-            <input type="text" id="secretCodeInput" class="modal-input" placeholder="Например: привет" maxlength="40">
+            <p>Введите секретный код или текст, который спрячется внутри файла:</p>
+            <input type="text" id="secretCodeInput" class="modal-input" placeholder="Введите текст..." maxlength="100">
             <div class="modal-actions">
                 <button class="btn" onclick="closeDownloadModal()">Отмена</button>
                 <button class="btn btn-primary" onclick="confirmDownloadWithSecret()">Скачать</button>
