@@ -21,7 +21,7 @@ const fc = [
 
 function sfx() {
     const r = Math.floor(Math.random() * fc.length);
-    document.getElementById('fx').innerHTML = '<strong>Интересный факт:</strong> ' + fc[r];
+    document.getElementById('fx').textContent = fc[r];
 }
 
 const t1 = ['Сеньор', 'Маэстро', 'Граф', 'Барон', 'Дон', 'Великий', 'Профессор', 'Герцог'];
@@ -401,26 +401,6 @@ function clr() {
         x2.moveTo(200, 200);
         x2.lineTo(200 + Math.cos(a) * 200, 200 + Math.sin(a) * 200);
         x2.stroke();
-    }
-}
-
-function rnd() {
-    clr();
-    const n = Number(document.getElementById('rc').value);
-    x2.strokeStyle = kc;
-    x2.lineWidth = 3;
-    for (let s = 0; s < 5; s++) {
-        const x0 = Math.floor(Math.random() * 140) - 70;
-        const y0 = Math.floor(Math.random() * 140) - 70;
-        const x1p = Math.floor(Math.random() * 160) - 80;
-        const y1p = Math.floor(Math.random() * 160) - 80;
-        for (let i = 0; i < n; i++) {
-            const a = (Math.PI * 2 / n) * i;
-            x2.beginPath();
-            x2.moveTo(x0 * Math.cos(a) - y0 * Math.sin(a) + 200, x0 * Math.sin(a) + y0 * Math.cos(a) + 200);
-            x2.lineTo(x1p * Math.cos(a) - y1p * Math.sin(a) + 200, x1p * Math.sin(a) + y1p * Math.cos(a) + 200);
-            x2.stroke();
-        }
     }
 }
 
