@@ -3,7 +3,7 @@ function tg(id) {
 }
 
 function st(k) {
-    const a = ['g', 'a', 'n', 'h', 's'];
+    const a = ['g', 'a', 'h', 's'];
     for (let i = 0; i < a.length; i++) {
         document.getElementById('p-' + a[i]).classList.add('hid');
     }
@@ -17,16 +17,16 @@ const t3 = ['дель Пиксель', 'ван Калейдоскоп', 'да К
 function gen() {
     let n = document.getElementById('un').value.trim();
     if (n === '') n = 'Аноним';
-    const gl = 'аеёиоуыэюяАЕЁИОУЫЭЮЯ';
-    if (gl.indexOf(n[n.length - 1]) !== -1 && n.length > 2) {
+    const g = 'аеёиоуыэюяАЕЁИОУЫЭЮЯ';
+    if (g.indexOf(n[n.length - 1]) !== -1 && n.length > 2) {
         n = n.slice(0, -1);
     }
-    const r1 = t1[Math.floor(Math.random() * t1.length)];
-    const r2 = t2[Math.floor(Math.random() * t2.length)];
-    const r3 = t3[Math.floor(Math.random() * t3.length)];
-    const box = document.getElementById('ur');
-    box.textContent = r1 + ' ' + n + r2 + ' ' + r3;
-    box.classList.remove('hid');
+    const a = t1[Math.floor(Math.random() * t1.length)];
+    const b = t2[Math.floor(Math.random() * t2.length)];
+    const c = t3[Math.floor(Math.random() * t3.length)];
+    const u = document.getElementById('ur');
+    u.textContent = a + ' ' + n + b + ' ' + c;
+    u.classList.remove('hid');
 }
 
 let f1 = true;
@@ -36,7 +36,6 @@ const br = [
     'Я сейчас занят, спасаю мир от скуки.',
     'Интересный вопрос, но отвечать я конечно не буду.',
     'Попробуй нажать куда-нибудь ещё, вдруг сработает.',
-    'Я Женёк67, я не техподдержка, я легенда.',
     'Пельмени сами себя не сварят, пиши позже.',
     'У меня лапки, но я стараюсь.',
     'А ты пробовал выключить и включить монитор?',
@@ -79,7 +78,7 @@ function snd() {
 }
 
 function go(n) {
-    const h = document.getElementById('t-h');
+    const h = document.getElementById('th');
     const w = document.getElementById('ws');
     const ts = document.querySelectorAll('#ws .tc');
     const bs = document.querySelectorAll('.mb');
@@ -93,8 +92,8 @@ function go(n) {
     } else {
         h.classList.remove('act');
         w.classList.remove('hid');
-        document.getElementById('t-' + n).classList.add('act');
-        document.getElementById('b-' + n).classList.add('act');
+        document.getElementById('t' + n).classList.add('act');
+        document.getElementById('b' + n).classList.add('act');
     }
 }
 
@@ -388,7 +387,7 @@ function clr() {
     }
 }
 
-function rndK() {
+function rnd() {
     clr();
     const n = Number(document.getElementById('rc').value);
     x2.strokeStyle = kc;
