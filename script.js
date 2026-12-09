@@ -10,6 +10,25 @@ function st(k) {
     document.getElementById('p-' + k).classList.remove('hid');
 }
 
+const t1 = ['Сеньор', 'Маэстро', 'Граф', 'Барон', 'Дон', 'Великий', 'Профессор', 'Герцог'];
+const t2 = ['иссимо', 'ассо', 'елли', 'ардо', 'ини', 'они', 'еску', 'ович'];
+const t3 = ['дель Пиксель', 'ван Калейдоскоп', 'да Кисть', 'де ля Палитра', 'фон Холст', 'из Синей Клетки', 'Повелитель Бомбы', 'Мастер Сетки 256'];
+
+function gen() {
+    let n = document.getElementById('un').value.trim();
+    if (n === '') n = 'Аноним';
+    const gl = 'аеёиоуыэюяАЕЁИОУЫЭЮЯ';
+    if (gl.indexOf(n[n.length - 1]) !== -1 && n.length > 2) {
+        n = n.slice(0, -1);
+    }
+    const r1 = t1[Math.floor(Math.random() * t1.length)];
+    const r2 = t2[Math.floor(Math.random() * t2.length)];
+    const r3 = t3[Math.floor(Math.random() * t3.length)];
+    const box = document.getElementById('ur');
+    box.textContent = r1 + ' ' + n + r2 + ' ' + r3;
+    box.classList.remove('hid');
+}
+
 let f1 = true;
 const br = [
     'Ой, у меня тут чай остывает, некогда.',
