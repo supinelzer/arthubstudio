@@ -169,19 +169,22 @@ h3 {
     text-align: left;
 }
 
-.zb-home {
-    border-style: dashed;
-    text-align: center;
-}
-
-.zb-title {
-    border: none;
-    margin-bottom: 4px;
-}
-
-.zb-desc {
+.ps-desc {
     font-size: 0.84rem;
-    color: #555;
+    color: #333;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.ps-res {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 2px solid #111;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #007a33;
+    text-align: center;
 }
 
 .nt {
