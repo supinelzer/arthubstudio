@@ -132,9 +132,10 @@ h3 {
     max-width: 500px;
     height: 110px;
     font-family: Impact, 'Arial Black', sans-serif;
-    font-size: 2.7rem;
+    font-size: 2.8rem;
     font-weight: 900;
-    letter-spacing: 5px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -158,14 +159,16 @@ h3 {
 .hm {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
     width: 100%;
     margin-bottom: 10px;
 }
 
 .hb {
     flex: 1;
-    padding: 8px 6px;
+    min-width: 100px;
+    padding: 7px 5px;
+    font-size: 0.8rem;
     background: #f4f1ea;
 }
 
@@ -179,7 +182,7 @@ h3 {
 
 .gl {
     padding-left: 20px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     line-height: 1.5;
 }
 
@@ -193,7 +196,7 @@ h3 {
     background: #fff;
     border: 2px solid #111;
     padding: 12px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     line-height: 1.5;
 }
 
@@ -240,16 +243,16 @@ h3 {
 .mn {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
 }
 
 .mb {
     flex: 1;
-    min-width: 115px;
-    padding: 9px 6px;
+    min-width: 95px;
+    padding: 8px 4px;
     font-family: inherit;
     font-weight: bold;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     background: #fff;
     border: 2px solid #111;
     cursor: pointer;
@@ -277,9 +280,9 @@ h3 {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 12px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
 }
 
 .tb {
@@ -296,10 +299,10 @@ h3 {
 }
 
 select, .bt {
-    padding: 6px 10px;
+    padding: 6px 9px;
     font-family: inherit;
     font-weight: bold;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     background: #fff;
     color: #111;
     border: 2px solid #111;
@@ -391,12 +394,12 @@ canvas {
     flex-wrap: wrap;
     align-items: center;
     gap: 4px;
-    max-width: 310px;
+    max-width: 280px;
 }
 
 .pk {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     border: 2px solid #111;
     cursor: pointer;
 }
@@ -407,7 +410,7 @@ canvas {
 
 .sd {
     text-align: center;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #333;
     margin-bottom: 14px;
     line-height: 1.4;
@@ -454,6 +457,36 @@ canvas {
     border: 1px solid #111;
 }
 
+.gg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.gi {
+    width: 190px;
+    background: #fff;
+    border: 2px solid #111;
+    padding: 8px;
+    text-align: center;
+}
+
+.gi img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    background: #eee;
+    border: 1px solid #999;
+    margin-bottom: 6px;
+}
+
+.gt {
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
 .md {
     position: fixed;
     top: 0;
@@ -471,7 +504,7 @@ canvas {
 .mw {
     background: #fdfbf7;
     border: 3px solid #111;
-    max-width: 480px;
+    max-width: 500px;
     width: 100%;
     padding: 20px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
@@ -509,3 +542,4 @@ canvas {
     font-weight: bold;
     color: #333;
 }
+
