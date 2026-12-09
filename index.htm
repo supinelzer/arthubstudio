@@ -8,186 +8,195 @@
 </head>
 <body>
 
-    <div class="sc">
-        <div class="fc"></div>
-        <button class="sg" onclick="tg('sm')" title="Настройки">⚙</button>
+    <div class="pg">
+        <div class="sc">
+            <div class="fc"></div>
+            <button class="sg" onclick="tg('sm')" title="Настройки">⚙</button>
 
-        <header class="hd">
-            <div class="lb">
-                <img src="logo.png" alt="ArtHub" onerror="this.style.display='none'; document.getElementById('lp').style.display='block';">
-                <div id="lp" class="lp">[ ARTHUB ]</div>
+            <header class="hd">
+                <div class="lb">
+                    <img src="logo.png" alt="ArtHub" onerror="this.style.display='none'; document.getElementById('lp').style.display='block';">
+                    <div id="lp" class="lp">[ ARTHUB ]</div>
+                </div>
+            </header>
+
+            <div id="sm" class="md hid">
+                <div class="mw">
+                    <div class="mt">
+                        <h3>ДОКУМЕНТАЦИЯ И СВЯЗЬ</h3>
+                        <button class="bt bs" onclick="tg('sm')">X</button>
+                    </div>
+                    <div class="hm">
+                        <button class="bt hb" onclick="st('g')">Как играть</button>
+                        <button class="bt hb" onclick="st('a')">Уроки</button>
+                        <button class="bt hb" onclick="st('h')">История</button>
+                        <button class="bt hb" onclick="st('s')">Админ</button>
+                    </div>
+
+                    <div id="p-g" class="hp">
+                        <h3>КАК ИГРАТЬ</h3>
+                        <ol class="gl">
+                            <li>Нажмите кнопку <strong>«ПРИСТУПИТЬ»</strong> на главном экране.</li>
+                            <li>Во вкладке <strong>«1. Раскраска»</strong> загрузите фото, выберите сетку (до 256×256) и закрашивайте клетки кистью или бомбой.</li>
+                            <li>Нажмите <strong>«Скачать PNG»</strong> — спрячьте секретный текст (до 20 символов) внутри файла.</li>
+                            <li>Во вкладке <strong>«2. Узоры»</strong> рисуйте по лучам с помощью зеркальной симметрии.</li>
+                            <li>Во вкладке <strong>«3. Код в фото»</strong> выберите скачанный файл, чтобы прочитать скрытый текст.</li>
+                        </ol>
+                    </div>
+
+                    <div id="p-a" class="hp hid">
+                        <h3>АКАДЕМИЯ ИСКУССТВ ARTHUB</h3>
+                        <div class="ab">
+                            <p><strong>Главный девиз студии:</strong> «Мы учим людей смеяться и рисовать, вдохновляться и ещё раз рисовать».</p>
+                            <p><strong>Урок 1. Постановка руки и духа.</strong> Возьмите компьютерную мышь так, словно это редчайшая кисть из хвоста полярной белки. Если рука дрожит — не переживайте, в мире высокого искусства это называется «авторский экспрессионизм с элементами лёгкого испуга».</p>
+                            <p><strong>Урок 2. Тайна двух кругов.</strong> Нарисуйте два круга рядом. Если получилось криво — уверенно заявите зрителям, что это глубокая философская метафора о встрече двух одиночеств в большом пиксельном мегаполисе. Никто не станет спорить, ведь все побоятся показаться необразованными.</p>
+                            <p><strong>Урок 3. Магия цвета.</strong> В нашей студии работает умное округление палитры. Если лицо на вашем портрете внезапно стало ярко-зелёным или фиолетовым — значит, модель просто устала после контрольной по информатике и переосмысливает бытие.</p>
+                            <p><strong>Урок 4. Закон квадрата.</strong> Помните: любой кривой рисунок можно спасти, если обвести его в чёрную рамку и придумать название на латыни. Например, «Пикселиус Вульгарис №4».</p>
+                            <p><strong>Урок 5. Приём великих мастеров.</strong> Если вдохновение ушло за хлебом и не вернулось, а закрашивать 65 536 клеток лень — просто нажмите кнопку «Показать итог» и с невозмутимым лицом принимайте аплодисменты.</p>
+                        </div>
+                    </div>
+                    <div id="p-h" class="hp hid">
+                        <h3>ИСТОРИЯ САЙТА И РЕГЛАМЕНТ</h3>
+                        <div class="ab">
+                            <p><strong>Как создавался сайт:</strong> Проект писался вручную с нуля долгими вечерами. Было выпито три ведра чая, переписаны сотни строчек кода, побеждены коварные ошибки с холстами, зумом и сетками, пока каждый пиксель наконец не встал по стойке смирно.</p>
+                            <p><strong>Великий бунт Синего Пикселя:</strong> На третьей неделе разработки Синий Пиксель №42 отказался закрашиваться, заявив, что он в душе бирюзовый. Переговоры длились пять минут, после чего был изобретён инструмент «Бомба», и конфликт решился сам собой.</p>
+                            <p><strong>Официальные документы:</strong> Все необходимые бумаги подписаны в трёх экземплярах, гербовые печати поставлены, архивы опечатаны, а серверы торжественно благословлены на бесперебойную работу в любую погоду.</p>
+                            <p><strong>Минздрав предупреждает:</strong> Чрезмерное увлечение пиксельной раскраской по номерам вызывает острые приступы вдохновения, желание шутить и непреодолимую тягу к прекрасному. Не забывайте иногда моргать и улыбаться!</p>
+                            <p><strong>Правовая заметка:</strong> Разработано при поддержке supinelzer international. Использование без хорошего настроения строго не рекомендуется.</p>
+                        </div>
+                    </div>
+
+                    <div id="p-s" class="hp hid">
+                        <h3>ЧАТ С АДМИНОМ</h3>
+                        <div id="cl" class="cl"></div>
+                        <div class="cr">
+                            <input type="text" id="si" class="mi cf" placeholder="Написать админу...">
+                            <button class="bt bp" onclick="snd()">Отправить</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </header>
-
-        <div id="sm" class="md hid">
-            <div class="mw">
-                <div class="mt">
-                    <h3>ДОКУМЕНТАЦИЯ И СВЯЗЬ</h3>
-                    <button class="bt bs" onclick="tg('sm')">X</button>
-                </div>
-                <div class="hm">
-                    <button class="bt hb" onclick="st('g')">Как играть</button>
-                    <button class="bt hb" onclick="st('a')">Уроки</button>
-                    <button class="bt hb" onclick="st('h')">История</button>
-                    <button class="bt hb" onclick="st('s')">Админ</button>
-                </div>
-
-                <div id="p-g" class="hp">
-                    <h3>КАК ИГРАТЬ</h3>
-                    <ol class="gl">
-                        <li>Нажмите кнопку <strong>«ПРИСТУПИТЬ»</strong> на главном экране.</li>
-                        <li>Во вкладке <strong>«1. Раскраска»</strong> загрузите фото, выберите сетку (до 256×256) и закрашивайте клетки кистью или бомбой.</li>
-                        <li>Нажмите <strong>«Скачать PNG»</strong> — спрячьте секретный текст (до 20 символов) внутри файла.</li>
-                        <li>Во вкладке <strong>«2. Узоры»</strong> рисуйте по лучам или жмите «Авто-узор».</li>
-                        <li>Во вкладке <strong>«3. Код в фото»</strong> выберите скачанный файл, чтобы прочитать скрытый текст.</li>
-                    </ol>
-                </div>
-
-                <div id="p-a" class="hp hid">
-                    <h3>УРОКИ РИСОВАНИЯ ARTHUB</h3>
-                    <div class="ab">
-                        <p><strong>Девиз студии:</strong> «Мы учим людей смеяться и рисовать, вдохновляться и ещё раз рисовать».</p>
-                        <p><strong>Урок 1. Постановка руки.</strong> Держите мышь так, будто это редкая кисть из хвоста полярной белки. Если рука дрожит — назовите это «авторским экспрессионизмом».</p>
-                        <p><strong>Урок 2. Два круга.</strong> Нарисуйте два круга рядом. Если вышло криво — скажите всем, что это глубокая метафора одиночества в пиксельном мегаполисе.</p>
-                        <p><strong>Урок 3. Приём мастеров.</strong> Если лень закрашивать 65 536 клеток — нажмите «Показать итог» и с умным видом принимайте похвалу.</p>
-                    </div>
-                </div>
-                <div id="p-h" class="hp hid">
-                    <h3>ИСТОРИЯ САЙТА И РЕГЛАМЕНТ</h3>
-                    <div class="ab">
-                        <p><strong>Как создавался сайт:</strong> Проект писался вручную с нуля. Было выпито три ведра чая и побеждены десятки ошибок с холстами, пока каждый пиксель не встал на своё место.</p>
-                        <p><strong>Документы:</strong> Все бумаги подписаны в трёх экземплярах, гербовые печати поставлены, а серверы благословлены на бесперебойную работу.</p>
-                        <p><strong>Минздрав предупреждает:</strong> Чрезмерное увлечение пиксельной раскраской вызывает приступы вдохновения и желание шутить. Не забывайте моргать!</p>
-                    </div>
-                </div>
-
-                <div id="p-s" class="hp hid">
-                    <h3>ЧАТ С АДМИНОМ</h3>
-                    <div id="cl" class="cl"></div>
-                    <div class="cr">
-                        <input type="text" id="si" class="mi cf" placeholder="Написать админу...">
-                        <button class="bt bp" onclick="snd()">Отправить</button>
-                    </div>
-                </div>
-            </div>
-        </div>
 
             <section id="th" class="tc act">
-            <div class="vm">
-                <h1>ArtHub</h1>
-                <p class="ds">Загружайте свои картинки, раскрашивайте их по номерам, рисуйте симметричные узоры и прячьте секретные послания внутри файлов.</p>
-                <button class="bt sb" onclick="go('p')">ПРИСТУПИТЬ</button>
-                <button class="bt hb mm" onclick="tg('gm')">Псевдоним художника</button>
-                <div id="fx" class="fx"></div>
+                <div class="vm">
+                    <button class="bt pb-top" onclick="tg('gm')">Псевдоним художника</button>
+                    <h1>ArtHub</h1>
+                    <p class="ds">Загружайте свои картинки, раскрашивайте их по номерам, рисуйте симметричные узоры и прячьте секретные послания внутри файлов.</p>
+                    <button class="bt sb" onclick="go('p')">ПРИСТУПИТЬ</button>
+                </div>
+            </section>
+
+            <div id="ws" class="hid">
+                <nav class="mn">
+                    <button class="mb ex" onclick="go('h')">← В меню</button>
+                    <button id="bp" class="mb act" onclick="go('p')">1. Раскраска</button>
+                    <button id="bk" class="mb" onclick="go('k')">2. Узоры</button>
+                    <button id="bs" class="mb" onclick="go('s')">3. Код в фото</button>
+                </nav>
+
+                <div class="ls"></div>
+
+                <section id="tp" class="tc">
+                    <h2>ПИКСЕЛЬ-РАСКРАСКА ПО НОМЕРАМ</h2>
+
+                    <div class="rw">
+                        <label class="bt bp">Своё фото
+                            <input type="file" id="ii" accept="image/*" hidden>
+                        </label>
+                        <label>Сетка:
+                            <select id="gs" onchange="bld()">
+                                <option value="32">32 x 32</option>
+                                <option value="64" selected>64 x 64</option>
+                                <option value="128">128 x 128</option>
+                                <option value="256">256 x 256</option>
+                            </select>
+                        </label>
+                        <button class="bt" onclick="fll()">Показать итог</button>
+                        <button class="bt bd" onclick="odm()">Скачать PNG</button>
+                        <button class="bt" onclick="tg('im')" title="Где взять вдохновение?">?</button>
+                    </div>
+
+                    <div class="tb">
+                        <div>
+                            <span>Инструмент:</span>
+                            <button id="tB" class="bt bs at" onclick="tl('b')">Кисть</button>
+                            <button id="tM" class="bt bs" onclick="tl('m')">Бомба</button>
+                        </div>
+                        <div>
+                            <span>Зум:</span>
+                            <button class="bt bs" onclick="zm(-2)">-</button>
+                            <strong id="zt">6 px</strong>
+                            <button class="bt bs" onclick="zm(2)">+</button>
+                        </div>
+                        <span>Готово: <strong id="pt">0%</strong></span>
+                    </div>
+
+                    <div class="cb">
+                        <div id="eh" class="eh">Нажмите «Своё фото», чтобы загрузить изображение</div>
+                        <canvas id="c1" class="hid"></canvas>
+                    </div>
+                    <div id="pb" class="pb"></div>
+                </section>
+                <section id="tk" class="tc">
+                    <h2>СИММЕТРИЧНЫЕ УЗОРЫ И ЗЕРКАЛО</h2>
+                    <div class="rw">
+                        <div class="cp">
+                            <button class="pk act" style="background:#cc0000" onclick="pk('#cc0000', this)"></button>
+                            <button class="pk" style="background:#ff6600" onclick="pk('#ff6600', this)"></button>
+                            <button class="pk" style="background:#ffcc00" onclick="pk('#ffcc00', this)"></button>
+                            <button class="pk" style="background:#009933" onclick="pk('#009933', this)"></button>
+                            <button class="pk" style="background:#00cc99" onclick="pk('#00cc99', this)"></button>
+                            <button class="pk" style="background:#0066cc" onclick="pk('#0066cc', this)"></button>
+                            <button class="pk" style="background:#3333cc" onclick="pk('#3333cc', this)"></button>
+                            <button class="pk" style="background:#9900cc" onclick="pk('#9900cc', this)"></button>
+                            <button class="pk" style="background:#ff3399" onclick="pk('#ff3399', this)"></button>
+                            <button class="pk" style="background:#663300" onclick="pk('#663300', this)"></button>
+                            <button class="pk" style="background:#777777" onclick="pk('#777777', this)"></button>
+                            <button class="pk" style="background:#111111" onclick="pk('#111111', this)"></button>
+                        </div>
+
+                        <label>Лучей:
+                            <select id="rc" onchange="clr()">
+                                <option value="2">2 луча</option>
+                                <option value="4">4 луча</option>
+                                <option value="6">6 лучей</option>
+                                <option value="12" selected>12 лучей</option>
+                            </select>
+                        </label>
+                        <button class="bt" onclick="clr()">Очистить</button>
+                    </div>
+                    <div class="cb">
+                        <canvas id="c2" width="400" height="400"></canvas>
+                    </div>
+                </section>
+
+                <section id="ts" class="tc">
+                    <h2>РАСШИФРОВКА КОДА ИЗ ФОТО</h2>
+                    <p class="sd">Нажмите на рамку ниже и выберите скачанный файл, чтобы прочитать скрытое внутри послание.</p>
+
+                    <div class="dz" onclick="document.getElementById('df').click()">
+                        <p><strong>ВЫБРАТЬ ФАЙЛ ДЛЯ ПРОВЕРКИ</strong></p>
+                        <small>нажмите сюда, чтобы открыть проводник</small>
+                        <input type="file" id="df" accept="image/*" hidden onchange="rd(this)">
+                    </div>
+
+                    <div id="db" class="db hid">
+                        <div class="dl">СЕКРЕТНОЕ ПОСЛАНИЕ ВНУТРИ:</div>
+                        <div id="dt" class="dr"></div>
+                    </div>
+                </section>
             </div>
-        </section>
 
-
-        <div id="ws" class="hid">
-            <nav class="mn">
-                <button class="mb ex" onclick="go('h')">← В меню</button>
-                <button id="bp" class="mb act" onclick="go('p')">1. Раскраска</button>
-                <button id="bk" class="mb" onclick="go('k')">2. Узоры</button>
-                <button id="bs" class="mb" onclick="go('s')">3. Код в фото</button>
-            </nav>
-
-            <div class="ls"></div>
-
-            <section id="tp" class="tc">
-                <h2>ПИКСЕЛЬ-РАСКРАСКА ПО НОМЕРАМ</h2>
-
-                <div class="rw">
-                    <label class="bt bp">Своё фото
-                        <input type="file" id="ii" accept="image/*" hidden>
-                    </label>
-                    <label>Сетка:
-                        <select id="gs" onchange="bld()">
-                            <option value="32">32 x 32</option>
-                            <option value="64" selected>64 x 64</option>
-                            <option value="128">128 x 128</option>
-                            <option value="256">256 x 256</option>
-                        </select>
-                    </label>
-                    <button class="bt" onclick="fll()">Показать итог</button>
-                    <button class="bt bd" onclick="odm()">Скачать PNG</button>
-                    <button class="bt" onclick="tg('im')" title="Где взять вдохновение?">?</button>
-                </div>
-
-                <div class="tb">
-                    <div>
-                        <span>Инструмент:</span>
-                        <button id="tB" class="bt bs at" onclick="tl('b')">Кисть</button>
-                        <button id="tM" class="bt bs" onclick="tl('m')">Бомба</button>
-                    </div>
-                    <div>
-                        <span>Зум:</span>
-                        <button class="bt bs" onclick="zm(-2)">-</button>
-                        <strong id="zt">6 px</strong>
-                        <button class="bt bs" onclick="zm(2)">+</button>
-                    </div>
-                    <span>Готово: <strong id="pt">0%</strong></span>
-                </div>
-
-                <div class="cb">
-                    <div id="eh" class="eh">Нажмите «Своё фото», чтобы загрузить изображение</div>
-                    <canvas id="c1" class="hid"></canvas>
-                </div>
-                <div id="pb" class="pb"></div>
-            </section>
-            <section id="tk" class="tc">
-                <h2>СИММЕТРИЧНЫЕ УЗОРЫ И ЗЕРКАЛО</h2>
-                <div class="rw">
-                    <div class="cp">
-                        <button class="pk act" style="background:#cc0000" onclick="pk('#cc0000', this)"></button>
-                        <button class="pk" style="background:#ff6600" onclick="pk('#ff6600', this)"></button>
-                        <button class="pk" style="background:#ffcc00" onclick="pk('#ffcc00', this)"></button>
-                        <button class="pk" style="background:#009933" onclick="pk('#009933', this)"></button>
-                        <button class="pk" style="background:#00cc99" onclick="pk('#00cc99', this)"></button>
-                        <button class="pk" style="background:#0066cc" onclick="pk('#0066cc', this)"></button>
-                        <button class="pk" style="background:#3333cc" onclick="pk('#3333cc', this)"></button>
-                        <button class="pk" style="background:#9900cc" onclick="pk('#9900cc', this)"></button>
-                        <button class="pk" style="background:#ff3399" onclick="pk('#ff3399', this)"></button>
-                        <button class="pk" style="background:#663300" onclick="pk('#663300', this)"></button>
-                        <button class="pk" style="background:#777777" onclick="pk('#777777', this)"></button>
-                        <button class="pk" style="background:#111111" onclick="pk('#111111', this)"></button>
-                    </div>
-
-                    <label>Лучей:
-                        <select id="rc" onchange="clr()">
-                            <option value="2">2 луча</option>
-                            <option value="4">4 луча</option>
-                            <option value="6">6 лучей</option>
-                            <option value="12" selected>12 лучей</option>
-                        </select>
-                    </label>
-                    <button class="bt" onclick="rnd()">Авто-узор</button>
-                    <button class="bt" onclick="clr()">Очистить</button>
-                </div>
-                <div class="cb">
-                    <canvas id="c2" width="400" height="400"></canvas>
-                </div>
-            </section>
-
-            <section id="ts" class="tc">
-                <h2>РАСШИФРОВКА КОДА ИЗ ФОТО</h2>
-                <p class="sd">Нажмите на рамку ниже и выберите скачанный файл, чтобы прочитать скрытое внутри послание.</p>
-
-                <div class="dz" onclick="document.getElementById('df').click()">
-                    <p><strong>ВЫБРАТЬ ФАЙЛ ДЛЯ ПРОВЕРКИ</strong></p>
-                    <small>нажмите сюда, чтобы открыть проводник</small>
-                    <input type="file" id="df" accept="image/*" hidden onchange="rd(this)">
-                </div>
-
-                <div id="db" class="db hid">
-                    <div class="dl">СЕКРЕТНОЕ ПОСЛАНИЕ ВНУТРИ:</div>
-                    <div id="dt" class="dr"></div>
-                </div>
-            </section>
+            <footer class="ft">
+                © 2026 ArtHub. Все права защищены | by supinelzer international
+            </footer>
         </div>
 
-        <footer class="ft">
-            © 2026 ArtHub. Все права защищены | by supinelzer international
-        </footer>
+        <aside class="nt-card">
+            <div class="fc2"></div>
+            <div class="nt-head">ИНТЕРЕСНЫЙ ФАКТ</div>
+            <div id="fx" class="nt-body"></div>
+        </aside>
     </div>
 
     <div id="gm" class="md hid">
@@ -202,22 +211,6 @@
                 <button class="bt bp" onclick="gen()">Создать</button>
             </div>
             <div id="ur" class="pr hid"></div>
-        </div>
-    </div>
-
-    <div id="fm" class="md hid">
-        <div class="mw">
-            <div class="mt">
-                <h3>ИНТЕРЕСНЫЕ ФАКТЫ О РИСОВАНИИ</h3>
-                <button class="bt bs" onclick="tg('fm')">X</button>
-            </div>
-            <div class="ab">
-                <p><strong>1. У Моны Лизы нет бровей.</strong> В эпоху Возрождения в моде были высокие чистые лбы, поэтому дамы их сбривали — а Леонардо да Винчи просто честно это нарисовал.</p>
-                <p><strong>2. Синяя краска была дороже золота.</strong> В Средние века настоящий ультрамарин делали из редкого камня ляпис-лазури, поэтому синим цветом рисовали только самых главных героев.</p>
-                <p><strong>3. Имя Пикассо состоит из 23 слов.</strong> Если бы он подписывал им каждую картину целиком, на сам рисунок времени бы уже не осталось.</p>
-                <p><strong>4. Рисование лечит стресс.</strong> Учёные доказали, что всего 15 минут раскрашивания клеточек или кручения узоров снижают уровень усталости так же хорошо, как прогулка в парке.</p>
-                <p><strong>5. Главный факт ArtHub:</strong> Мы учим людей смеяться и рисовать, вдохновляться и ещё раз рисовать!</p>
-            </div>
         </div>
     </div>
 
