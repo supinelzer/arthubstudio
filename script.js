@@ -3,7 +3,7 @@ function tg(id) {
 }
 
 function st(k) {
-    const a = ['g', 'a', 'h', 's'];
+    const a = ['g', 'a', 'n', 'h', 's'];
     for (let i = 0; i < a.length; i++) {
         document.getElementById('p-' + a[i]).classList.add('hid');
     }
@@ -76,7 +76,6 @@ function go(n) {
         w.classList.remove('hid');
         document.getElementById('t-' + n).classList.add('act');
         document.getElementById('b-' + n).classList.add('act');
-        if (n === 'g') rgl();
     }
 }
 
@@ -156,7 +155,6 @@ function bld() {
     prg();
     drw();
 }
-
 function drw() {
     if (!im) return;
     c1.width = cl * cs;
@@ -286,8 +284,16 @@ function fll() {
     prg();
     drw();
 }
+function odm() {
+    if (!im) return;
+    document.getElementById('scIn').value = '';
+    tg('dm');
+}
 
-function mkc() {
+function dl() {
+    const s = document.getElementById('scIn').value.trim().slice(0, 20);
+    tg('dm');
+
     const sc = Math.max(1, Math.ceil(256 / Math.min(cl, rw)));
     const ec = document.createElement('canvas');
     ec.width = cl * sc;
@@ -301,19 +307,6 @@ function mkc() {
             ex.fillRect(x * sc, y * sc, sc, sc);
         }
     }
-    return ec;
-}
-
-function odm() {
-    if (!im) return;
-    document.getElementById('scIn').value = '';
-    tg('dm');
-}
-
-function dl() {
-    const s = document.getElementById('scIn').value.trim().slice(0, 20);
-    tg('dm');
-    const ec = mkc();
 
     ec.toBlob(function(bl) {
         const fb = new Blob([bl, '###SECRET:' + s + '###'], { type: 'image/png' });
@@ -376,6 +369,26 @@ function clr() {
     }
 }
 
+function rndK() {
+    clr();
+    const n = Number(document.getElementById('rc').value);
+    x2.strokeStyle = kc;
+    x2.lineWidth = 3;
+    for (let s = 0; s < 5; s++) {
+        const x0 = Math.floor(Math.random() * 140) - 70;
+        const y0 = Math.floor(Math.random() * 140) - 70;
+        const x1p = Math.floor(Math.random() * 160) - 80;
+        const y1p = Math.floor(Math.random() * 160) - 80;
+        for (let i = 0; i < n; i++) {
+            const a = (Math.PI * 2 / n) * i;
+            x2.beginPath();
+            x2.moveTo(x0 * Math.cos(a) - y0 * Math.sin(a) + 200, x0 * Math.sin(a) + y0 * Math.cos(a) + 200);
+            x2.lineTo(x1p * Math.cos(a) - y1p * Math.sin(a) + 200, x1p * Math.sin(a) + y1p * Math.cos(a) + 200);
+            x2.stroke();
+        }
+    }
+}
+
 c2.onmousedown = function(e) {
     dk = true;
     const rc = c2.getBoundingClientRect();
@@ -408,52 +421,4 @@ c2.onmousemove = function(e) {
     ly = y;
 };
 
-let gl = JSON.parse(localStorage.getItem('ah_gl') || '[]');
-
-function svg() {
-    if (!im) return;
-    gl.unshift({ t: 'Пиксель-арт (' + cl + 'x' + rw + ')', u: mkc().toDataURL('image/png') });
-    localStorage.setItem('ah_gl', JSON.stringify(gl));
-    go('g');
-}
-
-function svk() {
-    gl.unshift({ t: 'Узор (' + document.getElementById('rc').value + ' лучей)', u: c2.toDataURL('image/png') });
-    localStorage.setItem('ah_gl', JSON.stringify(gl));
-    go('g');
-}
-
-function rgl() {
-    const b = document.getElementById('glBox');
-    b.innerHTML = '';
-    if (gl.length === 0) {
-        const d = document.createElement('canvas');
-        d.width = 160;
-        d.height = 120;
-        const dx = d.getContext('2d');
-        dx.fillStyle = '#111';
-        dx.fillRect(20, 20, 120, 80);
-        dx.fillStyle = '#fff';
-        dx.font = '14px Courier New';
-        dx.fillText('КВАДРАТ АДМИНА', 28, 65);
-        gl.push({ t: 'Шедевр №1 (Фонд студии)', u: d.toDataURL() });
-    }
-    for (let i = 0; i < gl.length; i++) {
-        const it = document.createElement('div');
-        it.className = 'gi';
-        it.innerHTML = '<img src="' + gl[i].u + '"><div class="gt">' + gl[i].t + '</div>';
-        const bt = document.createElement('button');
-        bt.className = 'bt bs';
-        bt.textContent = 'Удалить';
-        bt.onclick = function() {
-            gl.splice(i, 1);
-            localStorage.setItem('ah_gl', JSON.stringify(gl));
-            rgl();
-        };
-        it.appendChild(bt);
-        b.appendChild(it);
-    }
-}
-
 clr();
-
