@@ -497,19 +497,12 @@ function chgL() {
     const n = Number(document.getElementById('rc').value);
     x2.strokeStyle = '#e0e0e0';
     x2.lineWidth = 1;
-    if (n === 2) {
+    for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 / n) * i;
         x2.beginPath();
-        x2.moveTo(200, 0);
-        x2.lineTo(200, 400);
+        x2.moveTo(200, 200);
+        x2.lineTo(200 + Math.cos(a) * 200, 200 + Math.sin(a) * 200);
         x2.stroke();
-    } else {
-        for (let i = 0; i < n; i++) {
-            const a = (Math.PI * 2 / n) * i;
-            x2.beginPath();
-            x2.moveTo(200, 200);
-            x2.lineTo(200 + Math.cos(a) * 200, 200 + Math.sin(a) * 200);
-            x2.stroke();
-        }
     }
     x2.drawImage(uk, 0, 0);
 }
@@ -540,21 +533,12 @@ c2.onmousemove = function(e) {
     ux.lineWidth = 3;
     ux.lineCap = 'round';
 
-    if (n === 2) {
+    for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 / n) * i;
         ux.beginPath();
-        ux.moveTo(lx + 200, ly + 200);
-        ux.lineTo(x + 200, y + 200);
-        ux.moveTo(-lx + 200, ly + 200);
-        ux.lineTo(-x + 200, y + 200);
+        ux.moveTo(lx * Math.cos(a) - ly * Math.sin(a) + 200, lx * Math.sin(a) + ly * Math.cos(a) + 200);
+        ux.lineTo(x * Math.cos(a) - y * Math.sin(a) + 200, x * Math.sin(a) + y * Math.cos(a) + 200);
         ux.stroke();
-    } else {
-        for (let i = 0; i < n; i++) {
-            const a = (Math.PI * 2 / n) * i;
-            ux.beginPath();
-            ux.moveTo(lx * Math.cos(a) - ly * Math.sin(a) + 200, lx * Math.sin(a) + ly * Math.cos(a) + 200);
-            ux.lineTo(x * Math.cos(a) - y * Math.sin(a) + 200, x * Math.sin(a) + y * Math.cos(a) + 200);
-            ux.stroke();
-        }
     }
     chgL();
     lx = x;
@@ -562,4 +546,3 @@ c2.onmousemove = function(e) {
 };
 
 clr();
-
