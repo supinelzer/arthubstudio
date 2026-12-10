@@ -63,6 +63,102 @@
                         <p><strong>Урок 12. Приём великих мастеров.</strong> Если вдохновение ушло за хлебом и не вернулось, а закрашивать 65 536 клеток в сетке 256×256 лень — просто нажмите кнопку «Показать итог» и с невозмутимым лицом принимайте бурные аплодисменты.</p>
                     </div>
                 </div>
+                <div id="p-h" class="hp hid">
+                    <h3>📜 ИСТОРИЯ САЙТА И ХРОНИКИ СТУДИИ</h3>
+                    <div class="ab">
+                        <p><strong>Как создавался сайт:</strong> Проект писался вручную с нуля долгими вечерами. Было выпито три ведра чая, переписаны сотни строчек кода, побеждены коварные ошибки с холстами, зумом и сетками, пока каждый пиксель наконец не встал по стойке смирно.</p>
+                        <p><strong>Великий бунт Синего Пикселя:</strong> На третьей неделе разработки Синий Пиксель №42 отказался закрашиваться, заявив, что он в душе бирюзовый и требует отдельного номера в палитре. Переговоры длились пять минут, после чего был изобретён инструмент «Бомба», и конфликт решился сам собой.</p>
+                        <p><strong>Тайна исчезающих оттенков:</strong> Сначала программа пыталась создать 4000 кнопок с цветами для одной фотографии, отчего браузер задумывался о смысле жизни. Тогда мы применили формулу округления цветов, и палитра стала компактной, удобной и дружелюбной.</p>
+                        <p><strong>Официальные документы:</strong> Все необходимые бумаги подписаны в трёх экземплярах, гербовые печати поставлены, архивы опечатаны, а серверы торжественно благословлены на бесперебойную работу в любую погоду.</p>
+                        <p><strong>Минздрав предупреждает:</strong> Чрезмерное увлечение пиксельной раскраской по номерам вызывает острые приступы вдохновения, желание шутить и непреодолимую тягу к прекрасному. Не забывайте иногда моргать и улыбаться!</p>
+                        <p><strong>Регламент ответственности:</strong> Администрация студии не несёт ответственности за содержание изображений, созданных пользователями. Разработано при поддержке supinelzer international.</p>
+                        <div class="st-box">
+                            <img src="stamp.png" alt="Печать" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                            <div class="st-ph">[ ДОКУМЕНТЫ ПОДПИСАНЫ И ОДОБРЕНЫ ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="p-s" class="hp hid">
+                    <div class="ad-top">
+                        <img src="ava.png" alt="Админ" class="ad-ava" onerror="this.style.display='none'">
+                        <h3>💬 ЧАТ С АДМИНОМ: Jenek_sixseven</h3>
+                    </div>
+                    <div id="cl" class="cl"></div>
+                    <div class="cr">
+                        <input type="text" id="si" class="mi cf" placeholder="Написать админу...">
+                        <button class="bt bp" onclick="snd()">Отправить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="th" class="tc act">
+            <div class="vm">
+                <button class="bt pb-top" onclick="tg('gm')">🎨 Псевдоним художника</button>
+
+                <h1>ArtHub</h1>
+                <p class="ds">Загружайте свои картинки, раскрашивайте их по номерам, рисуйте симметричные узоры и прячьте секретные послания внутри файлов.</p>
+                <button class="bt sb" onclick="go('p')">ПРИСТУПИТЬ</button>
+
+                <div class="nt-box">
+                    <span class="nt-h"><strong>💡 ФАКТ ДНЯ:</strong></span>
+                    <span id="fx" class="nt-b"></span>
+                </div>
+            </div>
+        </section>
+
+        <div id="ws" class="hid">
+            <nav class="mn">
+                <button class="mb ex" onclick="go('h')">← В меню</button>
+                <button id="bp" class="mb act" onclick="go('p')">🎨 1. Раскраска</button>
+                <button id="bk" class="mb" onclick="go('k')">❄️ 2. Узоры</button>
+                <button id="bs" class="mb" onclick="go('s')">🔐 3. Код в фото</button>
+            </nav>
+
+            <div class="ls"></div>
+
+            <section id="tp" class="tc">
+                <h2>🎨 ПИКСЕЛЬ-РАСКРАСКА ПО НОМЕРАМ</h2>
+
+                <div class="rw">
+                    <label class="bt bp">🖼 Своё фото
+                        <input type="file" id="ii" accept="image/*" hidden>
+                    </label>
+                    <label>Сетка:
+                        <select id="gs" onchange="bld()">
+                            <option value="32">32 x 32</option>
+                            <option value="64" selected>64 x 64</option>
+                            <option value="128">128 x 128</option>
+                            <option value="256">256 x 256</option>
+                        </select>
+                    </label>
+                    <button class="bt" onclick="fll()">✨ Показать итог</button>
+                    <button class="bt bd" onclick="odm()">💾 Скачать PNG</button>
+                    <button class="bt" onclick="tg('im')" title="Где взять вдохновение?">❓</button>
+                </div>
+
+                <div class="tb">
+                    <div>
+                        <span>Инструмент:</span>
+                        <button id="tB" class="bt bs at" onclick="tl('b')">🖌 Кисть</button>
+                        <button id="tM" class="bt bs" onclick="tl('m')">💣 Бомба</button>
+                    </div>
+                    <div>
+                        <span>Зум:</span>
+                        <button class="bt bs" onclick="zm(-2)">-</button>
+                        <strong id="zt">6 px</strong>
+                        <button class="bt bs" onclick="zm(2)">+</button>
+                    </div>
+                    <span>Готово: <strong id="pt">0%</strong></span>
+                </div>
+
+                <div class="cb">
+                    <div id="eh" class="eh">Нажмите «🖼 Своё фото», чтобы загрузить изображение</div>
+                    <canvas id="c1" class="hid"></canvas>
+                </div>
+                <div id="pb" class="pb"></div>
+            </section>
             <section id="tk" class="tc">
                 <h2>❄️ СИММЕТРИЧНЫЕ УЗОРЫ И ЗЕРКАЛО</h2>
                 <div class="rw">
