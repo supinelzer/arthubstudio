@@ -475,6 +475,11 @@ function rd(inp) {
 
 const c2 = document.getElementById('c2');
 const x2 = c2.getContext('2d');
+const uk = document.createElement('canvas');
+uk.width = 400;
+uk.height = 400;
+const ux = uk.getContext('2d');
+
 let dk = false;
 let lx = 0;
 let ly = 0;
@@ -487,7 +492,8 @@ function pk(col, bt) {
     bt.classList.add('act');
 }
 
-function rays() {
+function chgL() {
+    x2.clearRect(0, 0, 400, 400);
     const n = Number(document.getElementById('rc').value);
     x2.strokeStyle = '#e0e0e0';
     x2.lineWidth = 1;
@@ -498,21 +504,12 @@ function rays() {
         x2.lineTo(200 + Math.cos(a) * 200, 200 + Math.sin(a) * 200);
         x2.stroke();
     }
+    x2.drawImage(uk, 0, 0);
 }
 
 function clr() {
-    x2.clearRect(0, 0, 400, 400);
-    rays();
-}
-
-function chgL() {
-    const sv = document.createElement('canvas');
-    sv.width = 400;
-    sv.height = 400;
-    sv.getContext('2d').drawImage(c2, 0, 0);
-    x2.clearRect(0, 0, 400, 400);
-    x2.drawImage(sv, 0, 0);
-    rays();
+    ux.clearRect(0, 0, 400, 400);
+    chgL();
 }
 
 c2.onmousedown = function(e) {
@@ -532,17 +529,18 @@ c2.onmousemove = function(e) {
     const x = e.clientX - rc.left - 200;
     const y = e.clientY - rc.top - 200;
     const n = Number(document.getElementById('rc').value);
-    x2.strokeStyle = kc;
-    x2.lineWidth = 3;
-    x2.lineCap = 'round';
+    ux.strokeStyle = kc;
+    ux.lineWidth = 3;
+    ux.lineCap = 'round';
 
     for (let i = 0; i < n; i++) {
         const a = (Math.PI * 2 / n) * i;
-        x2.beginPath();
-        x2.moveTo(lx * Math.cos(a) - ly * Math.sin(a) + 200, lx * Math.sin(a) + ly * Math.cos(a) + 200);
-        x2.lineTo(x * Math.cos(a) - y * Math.sin(a) + 200, x * Math.sin(a) + y * Math.cos(a) + 200);
-        x2.stroke();
+        ux.beginPath();
+        ux.moveTo(lx * Math.cos(a) - ly * Math.sin(a) + 200, lx * Math.sin(a) + ly * Math.cos(a) + 200);
+        ux.lineTo(x * Math.cos(a) - y * Math.sin(a) + 200, x * Math.sin(a) + y * Math.cos(a) + 200);
+        ux.stroke();
     }
+    chgL();
     lx = x;
     ly = y;
 };
